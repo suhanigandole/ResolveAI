@@ -58,7 +58,7 @@ ResolveAI/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ResolveAI.git
+git clone https://github.com/suhanigandole/ResolveAI.git
 cd ResolveAI
 ```
 
