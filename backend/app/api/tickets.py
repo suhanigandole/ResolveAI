@@ -12,9 +12,15 @@ from backend.app.schemas.ticket import (
 )
 
 
+from fastapi import Depends
+
+from backend.app.core.dependencies import require_roles
 router = APIRouter(
     prefix="/api/tickets",
-    tags=["Ticket Management"]
+    tags=["Ticket Management"],
+    dependencies=[
+        Depends(require_roles("support", "admin"))
+    ]
 )
 
 

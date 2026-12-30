@@ -1,15 +1,19 @@
-
 from fastapi import FastAPI, HTTPException
+
+from sqlalchemy import text
 
 from backend.app.api.tickets import router as tickets_router
 
+from backend.app.api.auth import router as auth_router
+
 from backend.app.db.database import engine, Base
 
-# Import models so SQLAlchemy knows about the tables
 from backend.app.models.ticket import Ticket  # noqa: F401
 
+from backend.app.models.user import User  # noqa: F401
 
-# Create database tables if they do not exist
+
+# Create database tables
 Base.metadata.create_all(bind=engine)
 
 
@@ -20,8 +24,10 @@ app = FastAPI(
 )
 
 
-# Register ticket management APIs
+# Register API routers
 app.include_router(tickets_router)
+
+app.include_router(auth_router)
 
 
 @app.get("/")
@@ -46,8 +52,6 @@ def health_check():
 def database_health():
 
     try:
-
-        from sqlalchemy import text
 
         with engine.connect() as connection:
 

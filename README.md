@@ -142,3 +142,14 @@ This project is under active development.
 ## Author
 
 Developed as a practical Python backend and AI engineering portfolio project.
+
+## Phase 4: Authentication and RBAC
+
+- User registration and login
+- Secure password hashing using Argon2id
+- JWT-based authentication
+- Current user profile endpoint
+- Role-based access control
+- Employee, Support and Admin roles
+- Protected ticket management APIs
+- PostgreSQL user management
